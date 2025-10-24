@@ -10,7 +10,7 @@ namespace PropertiesProject
     {
         static void Main()
         {
-            Customer obj = new Customer(101, false, "John", 5000.00);
+            Customer obj = new Customer(101, false, "John", 5000.00, Cities.Bengaluru, "Karnataka");
             Console.WriteLine("Customer Id: " + obj.Custid);
             //obj.Custid = 102; //Can't be assigned as the property is read-only.
             if (obj.Status == true)
@@ -51,7 +51,15 @@ namespace PropertiesProject
             obj.Balance = obj.Balance - 1400; //Assignment succeed, so prints new balance.
             Console.WriteLine("Balance when assignment succeed: " + obj.Balance);
 
+            Console.WriteLine("Current City: " + obj.City);
+            obj.City = Cities.Hyderabad;
+            Console.WriteLine("Modified City: " + obj.City);
 
+            Console.WriteLine("Current State: " + obj.State);
+            //obj.State = "Telangana"; //Invalid, because current class is not a child class of Customer.
+            Console.WriteLine("Modified State: " + obj.State);
+
+            Console.WriteLine("Country: " + obj.Country);
 
         }
     }
